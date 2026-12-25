@@ -938,12 +938,12 @@ pub fn App() -> Element {
                 let Some(store) = store.as_ref() else {
                     return;
                 };
-                match persist_changed_app_state(
-                    store,
-                    &last_state.borrow(),
-                    &current,
-                    &mut pending.borrow_mut(),
-                ) {
+                let persist_result = {
+                    let previous = last_state.borrow();
+                    let mut pending = pending.borrow_mut();
+                    persist_changed_app_state(store, &previous, &current, &mut pending)
+                };
+                match persist_result {
                     Ok(()) => {
                         let had_writeback_error = current
                             .document_errors
@@ -995,12 +995,13 @@ pub fn App() -> Element {
                 let Some(storage) = web_storage.as_ref() else {
                     return;
                 };
-                match persist_web_app_state(
-                    &mut storage.borrow_mut(),
-                    &current,
-                    &last_state.borrow(),
-                    &mut pending.borrow_mut(),
-                ) {
+                let persist_result = {
+                    let previous = last_state.borrow();
+                    let mut storage = storage.borrow_mut();
+                    let mut pending = pending.borrow_mut();
+                    persist_web_app_state(&mut storage, &current, &previous, &mut pending)
+                };
+                match persist_result {
                     Ok(()) => {
                         let had_writeback_error = current
                             .document_errors
