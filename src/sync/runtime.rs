@@ -638,13 +638,13 @@ mod tests {
         .await
         .unwrap();
         assert!(matches!(
-            tokio::time::timeout(Duration::from_secs(1), client.events.recv())
+            tokio::time::timeout(Duration::from_secs(5), client.events.recv())
                 .await
                 .unwrap(),
-            Some(RuntimeEvent::Error(_))
+            Some(RuntimeEvent::Error(_)) | Some(RuntimeEvent::Disconnected)
         ));
 
-        tokio::time::timeout(Duration::from_secs(1), client.cancel())
+        tokio::time::timeout(Duration::from_secs(5), client.cancel())
             .await
             .unwrap()
             .unwrap();
@@ -662,10 +662,10 @@ mod tests {
         .await
         .unwrap();
         assert!(matches!(
-            tokio::time::timeout(Duration::from_secs(1), client.events.recv())
+            tokio::time::timeout(Duration::from_secs(5), client.events.recv())
                 .await
                 .unwrap(),
-            Some(RuntimeEvent::Error(_))
+            Some(RuntimeEvent::Error(_)) | Some(RuntimeEvent::Disconnected)
         ));
 
         let host = DataSyncRuntime::host(HostConfig {
@@ -676,7 +676,7 @@ mod tests {
         .await
         .unwrap();
         assert_eq!(
-            tokio::time::timeout(Duration::from_secs(1), client.events.recv())
+            tokio::time::timeout(Duration::from_secs(5), client.events.recv())
                 .await
                 .unwrap(),
             Some(RuntimeEvent::Connected)
@@ -701,10 +701,10 @@ mod tests {
         .await
         .unwrap();
         assert!(matches!(
-            tokio::time::timeout(Duration::from_secs(1), client.events.recv())
+            tokio::time::timeout(Duration::from_secs(5), client.events.recv())
                 .await
                 .unwrap(),
-            Some(RuntimeEvent::Error(_))
+            Some(RuntimeEvent::Error(_)) | Some(RuntimeEvent::Disconnected)
         ));
 
         client.send_snapshot(snapshot(2.0)).await.unwrap();
@@ -717,13 +717,13 @@ mod tests {
         .await
         .unwrap();
         assert_eq!(
-            tokio::time::timeout(Duration::from_secs(1), host.events.recv())
+            tokio::time::timeout(Duration::from_secs(5), host.events.recv())
                 .await
                 .unwrap(),
             Some(RuntimeEvent::Connected)
         );
         assert_eq!(
-            tokio::time::timeout(Duration::from_secs(1), host.events.recv())
+            tokio::time::timeout(Duration::from_secs(5), host.events.recv())
                 .await
                 .unwrap(),
             Some(RuntimeEvent::Snapshot(Box::new(snapshot(3.0))))

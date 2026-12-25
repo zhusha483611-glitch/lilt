@@ -59,10 +59,10 @@ fn scans_nested_audio_and_ignores_hidden_and_non_audio_entries() {
     fs::create_dir_all(root.join("disc")).expect("create nested directory");
     fs::create_dir_all(root.join(".hidden-dir")).expect("create hidden directory");
     fs::write(root.join("root.MP3"), b"").expect("create root audio file");
-    fs::write(root.join("disc/nested.flac"), b"").expect("create nested audio file");
+    fs::write(root.join("disc").join("nested.flac"), b"").expect("create nested audio file");
     fs::write(root.join("notes.txt"), b"").expect("create non-audio file");
     fs::write(root.join(".hidden.wav"), b"").expect("create hidden audio file");
-    fs::write(root.join(".hidden-dir/hidden.ogg"), b"")
+    fs::write(root.join(".hidden-dir").join("hidden.ogg"), b"")
         .expect("create hidden-directory audio file");
 
     let result = scan_folders(&[format!("  {}  ", root.display())]);
@@ -79,7 +79,7 @@ fn scans_nested_audio_and_ignores_hidden_and_non_audio_entries() {
         result
             .files
             .iter()
-            .any(|file| file.file_path == root.join("disc/nested.flac").to_string_lossy())
+            .any(|file| file.file_path == root.join("disc").join("nested.flac").to_string_lossy())
     );
     assert!(
         result
