@@ -75,6 +75,7 @@ pub(crate) fn start_song_download(
     #[cfg(target_arch = "wasm32")]
     {
         let _ = (services, song);
+        let mut app_state = app_state;
         app_state
             .write()
             .set_error(crate::download::state::WEB_DOWNLOAD_UNSUPPORTED_MESSAGE);

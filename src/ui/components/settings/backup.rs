@@ -9,9 +9,11 @@ use dioxus::prelude::*;
 
 use crate::backup::BackupSelectionPatch;
 use crate::backup::service::{
-    BackupAppState, BackupRestoreHooks, NeteaseAuthState, backup_entry_count, backup_selection,
-    export_backup_json, parse_backup_json, restore_to_store_with_cookie_verification,
+    BackupAppState, NeteaseAuthState, backup_entry_count, backup_selection, export_backup_json,
+    parse_backup_json,
 };
+#[cfg(not(target_arch = "wasm32"))]
+use crate::backup::service::{BackupRestoreHooks, restore_to_store_with_cookie_verification};
 use crate::desktop::DesktopPlatform;
 use crate::model::netease_auth::{NeteaseLoginType, NeteaseUserPlaylistsData};
 

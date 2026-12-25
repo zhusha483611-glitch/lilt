@@ -1,0 +1,122 @@
+name: Lilt Windows installer
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-installer-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  windows-installer:
+    name: Build Lilt Windows installer
+    runs-on: windows-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Read Cargo version
+        id: version
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path Cargo.toml -Pattern '^version = "([^"]+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
+          if ([string]::IsNullOrWhiteSpace($version)) {
+            Write-Error "Could not read version from Cargo.toml"
+            exit 1
+          }
+          "value=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - name: Verify tag matches Cargo.toml version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_NAME -ne "v${{ steps.version.outputs.value }}") {
+            Write-Error "Tag $env:GITHUB_REF_NAME does not match Cargo.toml version v${{ steps.version.outputs.value }}"
+            exit 1
+          }
+
+      - name: Install Rust 1.100.1
+        uses: dtolnay/rust-toolchain@1.100.1
+        with:
+          components: clippy, rustfmt
+
+      - name: Cache Rust build inputs
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: . -> target
+
+      - name: Run desktop checks
+        shell: pwsh
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets --features desktop -- -D warnings
+          cargo test --locked --no-fail-fast
+
+      - name: Build Windows installer
+        shell: pwsh
+        run: .\scripts\build-windows-installer.ps1 -Version "${{ steps.version.outputs.value }}"
+
+      - name: Smoke launch the installed desktop app
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem "dist-windows\Lilt-Setup-*-x64.exe" | Select-Object -First 1
+          if (-not $installer) {
+            throw "Windows installer was not produced"
+          }
+          $installDir = Join-Path $env:RUNNER_TEMP "lilt-install-smoke"
+          if (Test-Path $installDir) {
+            Remove-Item -Recurse -Force $installDir
+          }
+          $proc = Start-Process -FilePath $installer.FullName -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/DIR=`"$installDir`"" -PassThru -Wait
+          if ($proc.ExitCode -ne 0) {
+            throw "Installer exited with code $($proc.ExitCode)"
+          }
+          $exe = Join-Path $installDir "lilt.exe"
+          if (-not (Test-Path $exe)) {
+            throw "Installed executable not found: $exe"
+          }
+          $app = Start-Process -FilePath $exe -PassThru
+          Start-Sleep -Seconds 15
+          if ($app.HasExited) {
+            throw "Installed Lilt exited during 15-second launch check with code $($app.ExitCode)"
+          }
+          Stop-Process -Id $app.Id -Force
+
+      - name: Upload Windows installer
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lilt-windows-installer
+          path: |
+            dist-windows/Lilt-Setup-*-x64.exe
+            dist-windows/Lilt-Setup-*-x64.exe.sha256
+          if-no-files-found: ignore
+
+      - name: Publish Windows installer to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          $installer = Get-ChildItem "dist-windows\Lilt-Setup-*-x64.exe" | Select-Object -First 1
+          $checksum = Get-ChildItem "dist-windows\Lilt-Setup-*-x64.exe.sha256" | Select-Object -First 1
+          if (-not $installer -or -not $checksum) {
+            throw "Installer artifacts not found in dist-windows"
+          }
+          $tag = $env:GITHUB_REF_NAME
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag $installer.FullName $checksum.FullName --clobber
+          } else {
+            gh release create $tag $installer.FullName $checksum.FullName --title "Lilt $tag" --generate-notes --verify-tag
+          }

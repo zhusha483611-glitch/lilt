@@ -22,3 +22,17 @@ Launch desktop with `./release/run-desktop.sh`; serve the Web build with `./rele
 The in-app update and announcement services use `zhusha483611-glitch/lilt`. Publish releases there for update checks, and use issue #1 comments from `zhusha483611-glitch` for announcements.
 
 The release archive name is `lilt-<tag>-linux-x86_64.tar.gz`, which does not include the `.AppImage` or `.deb` hints used by the Linux update link picker; update checks fall back to the release page. Add a matching asset name or rename the archive if direct Linux downloads are desired.
+
+## Windows installer
+
+`.github/workflows/windows-installer.yml` runs on GitHub-hosted `windows-latest` runners for `v*` tags and manual runs. It runs Clippy and tests, builds `target/release/lilt.exe`, packages it with Inno Setup into `dist-windows/Lilt-Setup-<version>-x64.exe`, and writes a `.sha256` checksum. The installer embeds Microsoft Edge WebView2 Evergreen Bootstrapper and installs the runtime silently only when it is missing.
+
+Local Windows packaging uses the same scripts:
+
+```powershell
+.\scripts\build-windows-installer.ps1
+```
+
+The script requires Inno Setup 6 (`ISCC.exe`) and downloads the WebView2 bootstrapper into `scripts/MicrosoftEdgeWebView2Setup.exe` when it is absent. The installer installs per-user under `%LOCALAPPDATA%\Programs\Lilt` by default, creates Start Menu and optional Desktop shortcuts, and registers an uninstaller.
+
+On `v*` tags the workflow uploads `Lilt-Setup-<version>-x64.exe` and its checksum to the GitHub Release. The installer filename ends with `.exe`, matching the Windows asset hint used by in-app update checks, so `download_url` points directly at the installer.

@@ -1,3 +1,5 @@
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
+
 use lilt::ui::App;
 
 #[cfg(all(feature = "desktop", not(target_arch = "wasm32")))]

@@ -55,10 +55,35 @@ jobs:
       - name: Check Web/WASM build
         run: cargo check --locked --no-default-features --features web --target wasm32-unknown-unknown
 
+  windows:
+    name: Windows desktop check
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust 1.100.1
+        uses: dtolnay/rust-toolchain@1.100.1
+        with:
+          components: clippy, rustfmt
+
+      - name: Cache Rust build inputs
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: . -> target
+
+      - name: Run Clippy
+        run: cargo clippy --locked --all-targets --features desktop -- -D warnings
+
+      - name: Run tests
+        run: cargo test --locked --no-fail-fast
+
   coverage:
     name: Rust coverage report (non-blocking)
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -72,6 +97,7 @@ jobs:
         run: bash scripts/rust-coverage-gate.sh --self-test
 
       - name: Run Rust coverage gate (fail-closed)
+        continue-on-error: true
         run: bash scripts/rust-coverage-gate.sh --output rust-coverage.json
 
       - name: Add coverage summary

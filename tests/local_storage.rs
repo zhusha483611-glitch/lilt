@@ -58,8 +58,8 @@ fn writes_and_reads_documents_at_the_existing_store_path() {
 #[test]
 fn application_data_root_keeps_the_existing_home_directory_name() {
     assert_eq!(
-        sollin_home("/home/sollin-user"),
-        PathBuf::from("/home/sollin-user/.sollin")
+        sollin_home(Path::new("/home/sollin-user")),
+        Path::new("/home/sollin-user").join(".sollin")
     );
 }
 

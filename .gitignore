@@ -1,5 +1,7 @@
 /target/
 /release/
 /dist-web/
+/dist-windows/
 /.tmp/
 /.cargo-gate-logs/
+/scripts/MicrosoftEdgeWebView2Setup.exe
