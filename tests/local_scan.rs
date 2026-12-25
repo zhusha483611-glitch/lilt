@@ -1,5 +1,6 @@
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use lilt::local_music::metadata::write_local_song_tags;
@@ -7,14 +8,21 @@ use lilt::local_music::scan::{scan_folders, scan_local_music_folders};
 use lilt::local_music::state::LocalMusicTagPriority;
 use lilt::model::local_metadata::LocalSongEmbeddedTags;
 
+static NEXT_TEMP_DIR: AtomicU64 = AtomicU64::new(0);
+
 struct TestDirectory(PathBuf);
 
 impl TestDirectory {
     fn new() -> Self {
-        let unique = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .expect("system clock is after the Unix epoch")
-            .as_nanos();
+        let unique = format!(
+            "{}-{}-{}",
+            SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .expect("system clock is after the Unix epoch")
+                .as_nanos(),
+            std::process::id(),
+            NEXT_TEMP_DIR.fetch_add(1, Ordering::Relaxed)
+        );
         let path = std::env::temp_dir().join(format!("sollin-local-scan-{unique}"));
         fs::create_dir_all(&path).expect("create test directory");
         Self(path)
