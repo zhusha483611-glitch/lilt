@@ -1,0 +1,150 @@
+.lyrics-player {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  color: #f4f0f5;
+}
+
+.desktop-lyrics-window {
+  display: grid;
+  gap: 0.35rem;
+  min-height: 100vh;
+  padding: 0.75rem 1rem;
+  background: rgb(18 18 22 / 0.68);
+  color: #f4f0f5;
+}
+
+.desktop-lyrics-window-header {
+  overflow: hidden;
+  color: #d1cbd5;
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lyrics-player-header,
+.comments-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.lyrics-player-header h2,
+.comments-header h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.lyrics-feature,
+.comment-hot {
+  color: #c5a7bb;
+  font-size: 0.75rem;
+}
+
+.lyrics-lines,
+.comments-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.lyrics-line {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.35rem 0;
+  color: #898591;
+  line-height: 1.6;
+}
+
+.lyrics-line.played { color: #aaa5b1; }
+.lyrics-line.active { color: #f6edf2; font-size: 1.12em; }
+.lyrics-line-text { white-space: pre-wrap; }
+.lyrics-line-translation { color: #b4a2b0; font-size: 0.9em; }
+.lyrics-line-romanization { color: #8f8994; font-size: 0.82em; }
+.lyrics-line-background { display: block; color: #8d8792; font-size: 0.88em; }
+.lyrics-word.active { color: #ed9cbb; }
+.lyrics-word.played { color: #d9b8c7; }
+
+.lyrics-player-default .lyrics-lines { text-align: center; }
+.lyrics-player-ttml .lyrics-lines { max-width: 48rem; margin-inline: auto; text-align: left; }
+.lyrics-player-amll .lyrics-line { padding-block: 0.55rem; text-align: center; }
+.lyrics-player-amll .lyrics-line.active { font-size: 1.28em; }
+.lyrics-player-mineradio .lyrics-lines { max-width: 56rem; margin-inline: auto; }
+.lyrics-player-mineradio .lyrics-line { padding-block: 0.6rem; text-align: center; }
+
+.lyrics-loading,
+.lyrics-empty,
+.lyrics-error,
+.comments-loading,
+.comments-empty,
+.comments-error,
+.comments-unavailable {
+  padding: 1rem 0;
+  color: #aaa7b5;
+}
+
+.lyrics-error,
+.comments-error { color: #f0a0a5; }
+
+.comments-panel {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  color: #f4f0f5;
+}
+
+.comments-header { align-items: center; }
+.comments-header > span { color: #aaa7b5; font-size: 0.85rem; }
+
+.comments-hot-toggle,
+.comment-like {
+  border: 0;
+  background: transparent;
+  color: #aaa7b5;
+  cursor: pointer;
+  font: inherit;
+}
+
+.comments-hot-toggle { margin-left: auto; font-size: 0.82rem; }
+.comments-hot-toggle.active,
+.comment-like.liked { color: #ed9cbb; }
+
+.comment-like-state { color: #aaa7b5; font-size: 0.8rem; }
+.comment-like-state.liked { color: #ed9cbb; }
+
+.comment-item {
+  display: flex;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.07);
+}
+
+.comment-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.comment-avatar-empty {
+  display: grid;
+  place-items: center;
+  background: #37323d;
+  color: #d6cdd7;
+}
+
+.comment-main { min-width: 0; flex: 1; }
+.comment-header,
+.comment-footer { display: flex; align-items: center; gap: 0.65rem; }
+.comment-header time { margin-left: auto; color: #8e8994; font-size: 0.75rem; }
+.comment-text { margin: 0.35rem 0 0.5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.comment-reply { padding: 0.5rem; background: rgb(255 255 255 / 0.045); color: #b6b0bb; font-size: 0.85rem; }
+.comment-like { padding: 0.2rem 0; font-size: 0.8rem; }
+
+@media (max-width: 640px) {
+  .lyrics-player-header,
+  .comments-header { flex-wrap: wrap; }
+  .comment-header { flex-wrap: wrap; }
+  .comment-header time { margin-left: 0; }
+}

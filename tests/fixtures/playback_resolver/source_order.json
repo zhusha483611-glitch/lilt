@@ -1,0 +1,16 @@
+{
+  "origin": {"platform": "netease", "id": "n-1"},
+  "alternatives": [
+    {"platform": "qq", "id": "q-1"},
+    {"platform": "kuwo", "id": "w-1"}
+  ],
+  "scripts": [
+    {"id": "script-b", "active": false},
+    {"id": "script-a", "active": false}
+  ],
+  "settings": {
+    "stages": ["origin", "findMusic", "scripts"],
+    "platformOrder": ["kuwo", "qq"],
+    "scriptOrder": ["script-a", "script-b"]
+  }
+}

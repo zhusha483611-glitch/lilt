@@ -1,0 +1,24 @@
+{
+  "source": "tx",
+  "comments": [
+    {
+      "id": "qq-comment-1",
+      "text": "这首歌的副歌很喜欢。",
+      "likedCount": 12,
+      "liked": false,
+      "replyNum": 1,
+      "user": { "id": "qq-user-1", "name": "听歌的人" },
+      "reply": [
+        {
+          "id": "qq-reply-1",
+          "text": "同感。",
+          "user": { "name": "另一位听众" }
+        }
+      ]
+    }
+  ],
+  "total": 21,
+  "page": 1,
+  "limit": 20,
+  "maxPage": 2
+}

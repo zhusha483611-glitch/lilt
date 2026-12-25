@@ -1,0 +1,106 @@
+name: Lilt release gate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rust-release-linux:
+    name: Lilt Linux final gate and packaging
+    runs-on: ubuntu-latest
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target
+      CARGO_INCREMENTAL: "0"
+      CARGO_BUILD_JOBS: "1"
+      WASM_BINDGEN_VERSION: "0.2.130"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Linux Desktop and WebView dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libayatana-appindicator3-dev libgtk-3-dev libwebkit2gtk-4.1-dev libxdo-dev librsvg2-dev xvfb
+
+      - name: Install Rust stable and WASM target
+        uses: dtolnay/rust-toolchain@1.100.1
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Rust build inputs
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: . -> target
+
+      - name: Preflight cached wasm-bindgen CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v wasm-bindgen >/dev/null 2>&1; then
+            echo "wasm-bindgen $WASM_BINDGEN_VERSION is not preinstalled in the offline tool cache." >&2
+            echo "Provision the pinned CLI in the runner cache before starting the final gate; this workflow will not download or build it." >&2
+            exit 2
+          fi
+          test "$(wasm-bindgen --version)" = "wasm-bindgen $WASM_BINDGEN_VERSION"
+
+      - name: Rust final gate
+        run: |
+          cargo fmt --manifest-path Cargo.toml --check
+          cargo test --offline --manifest-path Cargo.toml --no-fail-fast
+          cargo clippy --offline --manifest-path Cargo.toml --all-targets --features desktop -- -D warnings
+          cargo check --offline --manifest-path Cargo.toml --no-default-features --features web --target wasm32-unknown-unknown
+          cargo build --offline --manifest-path Cargo.toml --release --features desktop
+          cargo build --offline --manifest-path Cargo.toml --release --no-default-features --features web --target wasm32-unknown-unknown
+
+      - name: Prepare Rust Desktop and Web assets from built outputs
+        run: bash scripts/build-rust-release.sh --offline
+
+      - name: Linux Desktop executable launch check
+        shell: bash
+        run: |
+          set +e
+          timeout --signal TERM --kill-after 5s 15s xvfb-run -a ./release/run-desktop.sh > /tmp/lilt-rust-desktop.log 2>&1
+          status=$?
+          set -e
+          if [[ "$status" -eq 124 ]]; then
+            echo "Desktop process stayed alive for the 15-second launch check."
+            exit 0
+          fi
+          cat /tmp/lilt-rust-desktop.log
+          echo "Desktop exited during launch check with status $status." >&2
+          exit 1
+
+      - name: Web static server check
+        shell: bash
+        run: |
+          set -euo pipefail
+          PORT=4174 ./release/run-web.sh > /tmp/lilt-rust-web.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:4174/ > /tmp/lilt-rust-index.html; then
+              grep -q "./pkg/lilt.js" /tmp/lilt-rust-index.html
+              curl --fail --silent http://127.0.0.1:4174/search > /tmp/lilt-rust-search.html
+              grep -q "./pkg/lilt.js" /tmp/lilt-rust-search.html
+              curl --fail --silent http://127.0.0.1:4174/pkg/lilt.js > /dev/null
+              curl --fail --silent http://127.0.0.1:4174/pkg/lilt_bg.wasm > /dev/null
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/lilt-rust-web.log
+          exit 1
+
+      - name: Rust coverage gate
+        run: bash scripts/rust-coverage-gate.sh
+
+      - name: Upload Rust release candidate
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lilt-linux-candidate
+          path: |
+            release/**
+            dist-web/**

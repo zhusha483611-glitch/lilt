@@ -1,0 +1,17 @@
+{
+  "song": {
+    "id": "song-1",
+    "name": "Song",
+    "artist": "Artist",
+    "album": "Album",
+    "platform": "qq"
+  },
+  "lyricData": {
+    "lyric": "[00:01.000]hello",
+    "tlyric": "[00:01.000]你好",
+    "rlyric": "[00:01.000]ni hao"
+  },
+  "lyrics": "[00:01.000]hello",
+  "currentTime": 1.25,
+  "isPlaying": true
+}

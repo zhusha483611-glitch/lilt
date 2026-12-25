@@ -1,0 +1,15 @@
+{
+  "origin": "file:///legacy/index.html",
+  "localStorage": {
+    "ui-storage": "{not-json",
+    "Sollin-feature-settings": "{\"state\":{\"dislikeRules\":\"valid\"},\"version\":1}"
+  },
+  "indexedDb": [
+    {
+      "database": "Sollin",
+      "objectStore": "Sollin_local_music_store",
+      "key": "local-music-storage",
+      "value": "[not-json"
+    }
+  ]
+}

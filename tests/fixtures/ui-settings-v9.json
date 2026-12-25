@@ -1,0 +1,41 @@
+{
+  "state": {
+    "theme": "light",
+    "fontFamily": "Inter, sans-serif",
+    "customFontDataUrl": "",
+    "globalFontSize": 21,
+    "sidebarCollapsed": true,
+    "mainWindowAlwaysOnTop": true,
+    "currentView": "lyrics",
+    "homePlatform": "qq",
+    "homeScrollTop": 143.5,
+    "closeBehavior": "background",
+    "createPlaylistMode": "local",
+    "lyricsPanelTab": "comments",
+    "lyricsLeftPanelCollapsed": true,
+    "lyricsPlayerMode": "amll",
+    "playerBackdropMode": "static",
+    "amllLyricSettings": {
+      "fontSize": 48,
+      "lineHeight": 1.35,
+      "lineGap": 0.65,
+      "alignPosition": 0.4,
+      "enableBlur": false,
+      "enableScale": true
+    },
+    "backgroundSettings": {
+      "mode": "gradient",
+      "solidColor": "#1a1a2e",
+      "gradientColor1": "#ff0000",
+      "gradientColor2": "#0000ff",
+      "gradientAngle": 225,
+      "customImagePath": "",
+      "overlayColor": "#000000",
+      "overlayOpacity": 0.35,
+      "blurIntensity": 80,
+      "applyToHome": false,
+      "futureBackgroundOption": { "enabled": true }
+    }
+  },
+  "version": 9
+}

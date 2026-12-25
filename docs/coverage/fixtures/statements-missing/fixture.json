@@ -1,0 +1,15 @@
+{
+  "schema": "sollin.rust-coverage-fixture.v1",
+  "id": "statements-missing",
+  "target": "native",
+  "features": [],
+  "source": "src/lib.rs",
+  "tests": "tests.rs",
+  "why": "The same-line source statements in `unvisited` are never executed; this case remains blocked until a source-level statement collector is independently validated.",
+  "expected": {
+    "mode": "fail",
+    "metric": "statements",
+    "minimum": 0,
+    "maximum": 99.999999
+  }
+}

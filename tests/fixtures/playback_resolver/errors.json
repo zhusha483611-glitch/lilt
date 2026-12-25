@@ -1,0 +1,5 @@
+{
+  "timeoutMs": 25000,
+  "rateLimit": {"status": 429, "cooldownMinMs": 2000, "cooldownMaxMs": 6000},
+  "noSource": {"code": "NO_PLAYABLE_SOURCE"}
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": 42,
+    "body": "Scheduled maintenance",
+    "html_url": "https://github.com/Ryderwe/Sollin-Music-Desktop/issues/1#issuecomment-42",
+    "created_at": "2026-12-20T00:00:00Z",
+    "updated_at": "2026-12-21T00:00:00Z",
+    "user": { "login": "ryderwe" }
+  },
+  {
+    "id": 41,
+    "body": "Ignored author",
+    "created_at": "2026-12-19T00:00:00Z",
+    "user": { "login": "someone-else" }
+  }
+]

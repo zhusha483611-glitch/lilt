@@ -1,0 +1,40 @@
+{
+  "songs": [
+    {
+      "id": "s1",
+      "name": "First",
+      "artist": "Artist",
+      "album": "Album",
+      "duration": 180.0,
+      "cover": "https://img.example/s1.jpg",
+      "url": null,
+      "platform": "qq",
+      "types": []
+    },
+    {
+      "id": "s1",
+      "name": "First duplicate",
+      "artist": "Artist",
+      "album": "Album",
+      "duration": 180.0,
+      "cover": "https://img.example/s1.jpg",
+      "url": null,
+      "platform": "qq",
+      "types": []
+    }
+  ],
+  "total": 3,
+  "page": 1,
+  "limit": 2,
+  "hasMore": true,
+  "info": {
+    "id": "42",
+    "name": "Fixture playlist",
+    "description": "fixture",
+    "cover": "https://example.test/music/api?type=pic&source=qq&id=42",
+    "author": "Fixture author",
+    "playCount": 3,
+    "songs": [],
+    "platform": "qq"
+  }
+}

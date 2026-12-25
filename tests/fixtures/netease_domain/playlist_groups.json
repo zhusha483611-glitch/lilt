@@ -1,0 +1,64 @@
+{
+  "playlists": [
+    {
+      "id": 7,
+      "name": "晚间混音",
+      "cover": "https://img.example.test/playlist-7.jpg",
+      "description": "适合夜晚播放",
+      "trackCount": 18,
+      "playCount": 204,
+      "creator": {
+        "userId": 12,
+        "nickname": "小芸",
+        "avatarUrl": "https://img.example.test/user-12.jpg"
+      },
+      "subscribed": false
+    },
+    {
+      "id": 8,
+      "name": "雨天收藏",
+      "cover": "https://img.example.test/playlist-8.jpg",
+      "description": "",
+      "trackCount": 32,
+      "playCount": 91,
+      "creator": {
+        "userId": 29,
+        "nickname": "听歌的人",
+        "avatarUrl": ""
+      },
+      "subscribed": true
+    }
+  ],
+  "createdPlaylists": [
+    {
+      "id": 7,
+      "name": "晚间混音",
+      "cover": "https://img.example.test/playlist-7.jpg",
+      "description": "适合夜晚播放",
+      "trackCount": 18,
+      "playCount": 204,
+      "creator": {
+        "userId": 12,
+        "nickname": "小芸",
+        "avatarUrl": "https://img.example.test/user-12.jpg"
+      },
+      "subscribed": false
+    }
+  ],
+  "collectedPlaylists": [
+    {
+      "id": 8,
+      "name": "雨天收藏",
+      "cover": "https://img.example.test/playlist-8.jpg",
+      "description": "",
+      "trackCount": 32,
+      "playCount": 91,
+      "creator": {
+        "userId": 29,
+        "nickname": "听歌的人",
+        "avatarUrl": ""
+      },
+      "subscribed": true
+    }
+  ]
+}

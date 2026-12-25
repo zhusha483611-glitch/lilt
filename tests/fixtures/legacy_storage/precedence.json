@@ -1,0 +1,14 @@
+{
+  "origin": "file:///legacy/index.html",
+  "localStorage": {
+    "local-music-storage": "{\"state\":{\"folders\":[\"/preferred-local-storage\"]},\"version\":3}"
+  },
+  "indexedDb": [
+    {
+      "database": "Sollin",
+      "objectStore": "Sollin_local_music_store",
+      "key": "local-music-storage",
+      "value": "{\"state\":{\"folders\":[\"/lower-precedence-indexed-db\"]},\"version\":4}"
+    }
+  ]
+}

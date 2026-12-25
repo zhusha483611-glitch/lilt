@@ -1,0 +1,15 @@
+{
+  "schema": "sollin.rust-coverage-fixture.v1",
+  "id": "all-covered",
+  "target": "native",
+  "features": [],
+  "source": "src/lib.rs",
+  "tests": "tests.rs",
+  "why": "Both conditional outcomes and every public function are exercised.",
+  "expected": {
+    "mode": "pass",
+    "metric": "all",
+    "minimum": 100,
+    "maximum": 100
+  }
+}

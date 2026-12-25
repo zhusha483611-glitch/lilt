@@ -1,0 +1,20 @@
+{
+  "songs": [
+    {
+      "id": "s2",
+      "name": "Second",
+      "artist": "Artist",
+      "album": "Album",
+      "duration": 200.0,
+      "cover": null,
+      "url": null,
+      "platform": "qq",
+      "types": []
+    }
+  ],
+  "total": 3,
+  "page": 2,
+  "limit": 2,
+  "hasMore": false,
+  "info": null
+}

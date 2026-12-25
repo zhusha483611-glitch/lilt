@@ -1,0 +1,11 @@
+{
+  "name": "晚间混音",
+  "cover": "https://img.example.test/playlist-7.jpg",
+  "description": "适合夜晚播放",
+  "trackCount": 18,
+  "creator": {
+    "userId": 12,
+    "nickname": "小芸",
+    "avatarUrl": "https://img.example.test/user-12.jpg"
+  }
+}

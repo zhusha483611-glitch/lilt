@@ -1,0 +1,15 @@
+{
+  "schema": "sollin.rust-coverage-fixture.v1",
+  "id": "functions-missing",
+  "target": "native",
+  "features": [],
+  "source": "src/lib.rs",
+  "tests": "tests.rs",
+  "why": "The public non-inlined `unused` function is compiled into the fixture library but never called.",
+  "expected": {
+    "mode": "fail",
+    "metric": "functions",
+    "minimum": 0,
+    "maximum": 99.999999
+  }
+}

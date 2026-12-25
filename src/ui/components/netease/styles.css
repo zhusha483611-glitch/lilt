@@ -1,0 +1,180 @@
+.netease-login-gate,
+.netease-account-summary,
+.netease-fm-card {
+  padding: 1.25rem;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 0.9rem;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+.netease-mv-lookup {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 1rem 0;
+}
+
+.netease-mv-lookup label {
+  display: grid;
+  flex: 1 1 14rem;
+  gap: 0.4rem;
+}
+
+.netease-mv-lookup input {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 0.5rem;
+  background: rgb(0 0 0 / 0.2);
+  color: inherit;
+}
+
+.netease-modal-backdrop,
+.netease-mv-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgb(0 0 0 / 0.68);
+}
+
+.netease-modal,
+.netease-mv-modal {
+  width: min(100%, 46rem);
+  max-height: min(90vh, 48rem);
+  overflow: auto;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: #1c1c1f;
+  color: #f6f6f7;
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.42);
+}
+
+.netease-mv-modal {
+  width: min(100%, 64rem);
+}
+
+.netease-modal-header,
+.netease-modal-actions,
+.netease-playlist-actions,
+.netease-fm-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.netease-login-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.netease-qr-panel,
+.netease-cookie-panel {
+  display: grid;
+  gap: 0.65rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 0.06);
+}
+
+.netease-qr-box {
+  display: grid;
+  min-height: 12rem;
+  place-items: center;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #222;
+}
+
+.netease-qr-box img {
+  width: 12rem;
+  height: 12rem;
+}
+
+.netease-qr-success {
+  padding: 3rem 1rem;
+  color: #087f5b;
+  font-weight: 700;
+}
+
+.netease-login-status,
+.netease-login-user,
+.netease-form-error {
+  font-size: 0.875rem;
+}
+
+.netease-playback-unavailable {
+  color: rgb(255 255 255 / 0.62);
+  font-size: 0.875rem;
+}
+
+.netease-form-error {
+  color: #ff8f8f;
+}
+
+.netease-cookie-panel input,
+.netease-playlist-editor input,
+.netease-playlist-editor textarea {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 0.5rem;
+  background: rgb(0 0 0 / 0.2);
+  color: inherit;
+}
+
+.netease-playlist-editor textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.netease-playlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 1rem;
+}
+
+.netease-playlist-card {
+  display: grid;
+  gap: 0.35rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.netease-playlist-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 0.7rem;
+}
+
+.netease-playlist-card span {
+  color: rgb(255 255 255 / 0.62);
+  font-size: 0.8rem;
+}
+
+.netease-mv-stage {
+  display: grid;
+  min-height: 18rem;
+  place-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  border-radius: 0.7rem;
+  background: #000;
+}
+
+.netease-mv-stage video {
+  width: 100%;
+  max-height: 70vh;
+}
+
+.danger {
+  color: #ff8f8f;
+}

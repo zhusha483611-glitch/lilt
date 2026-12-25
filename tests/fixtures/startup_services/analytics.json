@@ -1,0 +1,18 @@
+{
+  "deviceId": "device-fixture",
+  "platform": "linux",
+  "version": "1.3.8",
+  "totalLaunches": 4,
+  "totalPlayTime": 120.0,
+  "totalUsageTime": 240.0,
+  "songsPlayed": 8,
+  "searchCount": 3,
+  "sessionStart": 0.0,
+  "lastActive": 1000.0,
+  "featuresUsed": {
+    "lyrics": 1,
+    "favorites": 2,
+    "playlists": 3,
+    "download": 4
+  }
+}

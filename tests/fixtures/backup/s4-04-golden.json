@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-24T00:00:00.123Z",
+  "appVersion": "1.3.8",
+  "platform": "linux",
+  "includedItems": ["onlineFavorites", "onlinePlaylists", "neteaseCookie", "lxSources"],
+  "summary": {
+    "localFavoritesCount": 0,
+    "localPlaylistsCount": 0,
+    "onlineFavoritesCount": 2,
+    "onlinePlaylistsCount": 1,
+    "collectedOnlinePlaylistsCount": 1,
+    "customOnlinePlaylistsCount": 0,
+    "settingsCount": 0,
+    "lxSourceCount": 1,
+    "hasNeteaseCookie": true
+  },
+  "data": {
+    "localFavoriteSongIds": [],
+    "localPlaylists": [],
+    "onlineFavorites": [
+      {
+        "source": "wy",
+        "songId": "42",
+        "addedAtMs": 1798070400123,
+        "name": "Cloud favorite",
+        "artist": "Artist",
+        "album": null,
+        "cover": null,
+        "durationMs": 180000
+      },
+      {
+        "source": "tx",
+        "songId": "qq-7",
+        "addedAtMs": 1798070400122,
+        "name": "QQ favorite",
+        "artist": "Artist",
+        "album": null,
+        "cover": null,
+        "durationMs": 180000
+      }
+    ],
+    "onlinePlaylists": [
+      {
+        "id": "online_qq_7",
+        "name": "Golden playlist",
+        "description": null,
+        "songs": [
+          {
+            "source": "qq",
+            "songId": "qq-7",
+            "addedAtMs": 1798070400123,
+            "name": "QQ favorite",
+            "artist": "Artist",
+            "album": null,
+            "cover": null,
+            "durationMs": 180000
+          }
+        ],
+        "externalSource": "tx",
+        "externalType": "playlist",
+        "externalId": "7",
+        "createdAtMs": 1798070400123,
+        "updatedAtMs": 1798070400123
+      }
+    ],
+    "settings": [],
+    "neteaseCookie": "MUSIC_U=golden",
+    "lxSources": [
+      {
+        "id": "golden-source",
+        "info": {
+          "name": "Golden LX",
+          "description": null,
+          "version": null,
+          "author": null,
+          "homepage": null,
+          "rawScript": "module.exports = {};"
+        },
+        "addedAt": "2026-12-24T00:00:00.123Z",
+        "isActive": true,
+        "allowShowUpdateAlert": true
+      }
+    ],
+    "activeLxSourceId": "golden-source"
+  }
+}

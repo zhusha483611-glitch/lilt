@@ -1,0 +1,31 @@
+{
+  "songs": [
+    {
+      "id": "101",
+      "name": "第一首",
+      "artist": "云端乐队",
+      "artists": [
+        { "id": "9", "name": "云端乐队", "platform": "netease" }
+      ],
+      "album": "回声",
+      "albumId": "45",
+      "duration": 215.0,
+      "cover": "https://img.example.test/album-45.jpg",
+      "platform": "netease"
+    },
+    {
+      "id": "102",
+      "name": "第二首",
+      "artist": "黎明",
+      "album": "日出",
+      "albumId": "46",
+      "duration": 187.5,
+      "cover": "https://img.example.test/album-46.jpg",
+      "platform": "netease"
+    }
+  ],
+  "total": 3,
+  "page": 2,
+  "limit": 2,
+  "hasMore": true
+}

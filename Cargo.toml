@@ -1,0 +1,48 @@
+[package]
+name = "lilt"
+version = "1.3.8"
+edition = "2024"
+
+[features]
+default = ["desktop"]
+desktop = ["dioxus/desktop"]
+web = ["dioxus/web"]
+
+[dependencies]
+dioxus = { version = "=0.7.9", default-features = false, features = ["launch", "macro", "html", "signals", "hooks", "router", "document"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+quick-xml = "0.38"
+url = "2.5"
+percent-encoding = "2"
+aes = "0.8"
+base64 = "0.22"
+md-5 = "0.10"
+encoding_rs = "0.8"
+flate2 = "1"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+getrandom = "0.4"
+sha1 = "0.10"
+lofty = "0.26"
+icu_collator = "=2.4.1"
+icu_locale = { version = "=2.4.1", default-features = false }
+async-tungstenite = { version = "0.31", features = ["tokio-runtime"] }
+futures-util = "0.3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "io-util", "sync", "time"] }
+rfd = { version = "0.17.2", default-features = false, features = ["xdg-portal"] }
+global-hotkey = "0.7.0"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+reqwest = { version = "0.12", default-features = false }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["Window", "Storage", "Location"] }
+gloo-net = { version = "0.6", default-features = false, features = ["http", "websocket"] }
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+futures-channel = "0.3"
+
+[dev-dependencies]

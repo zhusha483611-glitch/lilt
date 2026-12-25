@@ -1,0 +1,135 @@
+.settings-page {
+  min-height: 100%;
+  padding: 28px clamp(16px, 4vw, 56px) 56px;
+  background: radial-gradient(circle at 8% 0%, #2b2030 0, #121212 48%);
+}
+.settings-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.settings-header h1 { margin: 0; font-size: clamp(26px, 4vw, 38px); }
+.settings-header p { margin: 8px 0 0; color: #aaa7b5; }
+.settings-header a { color: #c4bfd3; text-decoration: none; font-size: 13px; }
+.settings-layout {
+  display: grid;
+  grid-template-columns: minmax(175px, 215px) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+.settings-nav {
+  position: sticky;
+  top: 20px;
+  display: grid;
+  gap: 5px;
+  padding: 10px;
+  border: 1px solid #332f3b;
+  border-radius: 16px;
+  background: rgba(28, 26, 33, .84);
+}
+.settings-nav button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: transparent;
+  color: #aaa7b5;
+  text-align: left;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.settings-nav button:hover { background: #292532; color: #fff; }
+.settings-nav button.active { background: #5a2943; color: #fff; }
+.settings-content { min-width: 0; display: grid; gap: 16px; }
+.settings-card {
+  border: 1px solid #332f3b;
+  border-radius: 16px;
+  padding: 20px;
+  background: rgba(29, 27, 35, .88);
+}
+.settings-card h2 { margin: 0; font-size: 19px; }
+.settings-card h3 { margin: 0; font-size: 15px; }
+.settings-card > p, .settings-muted { color: #aaa7b5; font-size: 13px; line-height: 1.5; }
+.settings-card > p { margin: 8px 0 18px; }
+.settings-stack { display: grid; gap: 15px; }
+.settings-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.settings-row > div:first-child { min-width: 0; }
+.settings-label { color: #e7e3ed; font-size: 14px; }
+.settings-help { margin: 4px 0 0; color: #8f8a99; font-size: 12px; line-height: 1.45; }
+.settings-control { min-width: 150px; max-width: 360px; }
+.settings-control input, .settings-control select, .settings-control textarea,
+.settings-card input[type="text"], .settings-card input[type="number"], .settings-card input[type="url"],
+.settings-card select, .settings-card textarea {
+  width: 100%;
+  border: 1px solid #46414f;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #1c1a21;
+  color: #efebf4;
+  font: inherit;
+  font-size: 13px;
+}
+.settings-card textarea { min-height: 120px; resize: vertical; }
+.settings-card input:focus, .settings-card select:focus, .settings-card textarea:focus { outline: 2px solid #e86594; outline-offset: 1px; }
+.settings-choice-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.settings-choice {
+  border: 1px solid #46414f;
+  border-radius: 9px;
+  padding: 8px 12px;
+  background: #211f27;
+  color: #d7d2dd;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+.settings-choice.active { border-color: #e86594; background: #572940; color: #fff; }
+.settings-check { display: inline-flex; align-items: center; gap: 8px; color: #ddd9e3; font-size: 13px; }
+.settings-check input { width: 16px; height: 16px; accent-color: #e86594; }
+.settings-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.settings-status { border-radius: 9px; padding: 9px 11px; color: #d3ced9; background: #24212a; font-size: 13px; }
+.settings-status.success { color: #b9ebc8; background: #193424; }
+.settings-status.error { color: #ffc3cd; background: #3d2028; }
+.settings-status.warning { color: #ffe2a8; background: #3a2d1d; }
+.settings-capability {
+  display: grid;
+  gap: 5px;
+  border: 1px solid #3e3948;
+  border-radius: 10px;
+  padding: 11px 13px;
+  background: #201e26;
+}
+.settings-capability strong { color: #efebf4; font-size: 13px; }
+.settings-capability span { color: #aaa7b5; font-size: 12px; line-height: 1.4; }
+.settings-capability.unsupported { border-color: #58413b; }
+.settings-capability.available { border-color: #385943; }
+.settings-list { display: grid; gap: 7px; list-style: none; margin: 0; padding: 0; }
+.settings-list li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #302d38; padding: 8px 0; color: #d7d2dd; font-size: 13px; }
+.settings-list li:last-child { border-bottom: 0; }
+.settings-list small { color: #8f8a99; }
+.settings-error-list { color: #ffc3cd; font-size: 12px; line-height: 1.5; }
+.settings-modal-backdrop { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: rgba(4, 3, 7, .72); }
+.settings-modal { width: min(760px, 100%); max-height: min(760px, 92vh); overflow: auto; border: 1px solid #4a4051; border-radius: 18px; padding: 22px; background: #1d1a22; box-shadow: 0 18px 80px rgba(0,0,0,.42); }
+.settings-modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.settings-modal-header h2 { margin: 0; font-size: 20px; }
+.settings-modal-header p { margin: 7px 0 0; color: #aaa7b5; font-size: 13px; }
+.settings-modal-close { border: 0; background: transparent; color: #aaa7b5; cursor: pointer; font-size: 20px; }
+.settings-backup-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 18px 0; }
+.settings-backup-option { display: flex; align-items: flex-start; gap: 9px; border: 1px solid #3b3644; border-radius: 10px; padding: 11px; background: #24212a; color: #d7d2dd; font-size: 13px; }
+.settings-backup-option input { margin-top: 2px; accent-color: #e86594; }
+.settings-backup-option span { display: grid; gap: 3px; }
+.settings-backup-option small { color: #8f8a99; line-height: 1.35; }
+.settings-modal .settings-actions { justify-content: flex-end; }
+@media (max-width: 760px) {
+  .settings-layout { grid-template-columns: 1fr; }
+  .settings-nav { position: static; display: flex; overflow-x: auto; }
+  .settings-nav button { white-space: nowrap; }
+  .settings-row { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .settings-control { width: 100%; max-width: none; }
+  .settings-backup-grid { grid-template-columns: 1fr; }
+}

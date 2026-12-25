@@ -1,0 +1,29 @@
+[
+  {
+    "kind": "load",
+    "requestId": 7,
+    "url": "https://example.test/song.mp3",
+    "autoplay": true,
+    "startTime": 0.0
+  },
+  {
+    "kind": "pause",
+    "requestId": 7
+  },
+  {
+    "kind": "seek",
+    "requestId": 7,
+    "time": 14.0
+  },
+  {
+    "kind": "setVolume",
+    "requestId": 7,
+    "volume": 0.75,
+    "muted": false
+  },
+  {
+    "kind": "setPlaybackRate",
+    "requestId": 7,
+    "rate": 1.25
+  }
+]

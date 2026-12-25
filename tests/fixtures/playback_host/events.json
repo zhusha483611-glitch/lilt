@@ -1,0 +1,26 @@
+[
+  {
+    "requestId": 7,
+    "event": {
+      "kind": "timeUpdate",
+      "currentSrc": "https://example.test/song.mp3",
+      "currentTime": 12.5
+    }
+  },
+  {
+    "requestId": 7,
+    "event": {
+      "kind": "ended",
+      "currentSrc": "https://example.test/song.mp3"
+    }
+  },
+  {
+    "requestId": 7,
+    "event": {
+      "kind": "error",
+      "currentSrc": "https://example.test/song.mp3",
+      "errorName": "AbortError",
+      "message": "The play() request was interrupted"
+    }
+  }
+]

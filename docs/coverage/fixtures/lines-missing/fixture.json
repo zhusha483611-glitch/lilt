@@ -1,0 +1,15 @@
+{
+  "schema": "sollin.rust-coverage-fixture.v1",
+  "id": "lines-missing",
+  "target": "native",
+  "features": [],
+  "source": "src/lib.rs",
+  "tests": "tests.rs",
+  "why": "The false arm occupies its own executable source lines and is never reached.",
+  "expected": {
+    "mode": "fail",
+    "metric": "lines",
+    "minimum": 0,
+    "maximum": 99.999999
+  }
+}

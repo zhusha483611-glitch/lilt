@@ -1,0 +1,15 @@
+{
+  "origin": "file:///legacy/index.html",
+  "localStorage": {
+    "ui-storage": "{\"state\":{\"theme\":\"dark\"},\"version\":2}",
+    "Sollin-feature-settings": "{\"state\":{\"dislikeRules\":\"artist@title\"},\"version\":1}"
+  },
+  "indexedDb": [
+    {
+      "database": "Sollin",
+      "objectStore": "Sollin_local_music_store",
+      "key": "local-music-storage",
+      "value": "{\"state\":{\"folders\":[\"/music\"],\"songs\":[],\"tagPriority\":\"embedded-first\"},\"version\":0}"
+    }
+  ]
+}

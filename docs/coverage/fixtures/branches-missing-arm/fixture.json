@@ -1,0 +1,15 @@
+{
+  "schema": "sollin.rust-coverage-fixture.v1",
+  "id": "branches-missing-arm",
+  "target": "native",
+  "features": [],
+  "source": "src/lib.rs",
+  "tests": "tests.rs",
+  "why": "The two conditional edges share one source line, but only the true edge executes.",
+  "expected": {
+    "mode": "fail",
+    "metric": "branches",
+    "minimum": 0,
+    "maximum": 99.999999
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "ui": {"theme": "dark", "currentView": "home"},
+  "feature": {"dislikeRules": "", "searchHistory": []},
+  "source-switch": {"enabled": true, "rememberToggleChoices": true},
+  "download": {"tasks": [], "settings": {"directory": ""}},
+  "auth": {"cookie": null, "isLoggedIn": false, "likeSongIds": []},
+  "player": {"volume": 0.8, "playMode": "list", "playlist": []},
+  "user": {"favorites": [], "playlists": []},
+  "local-music": {"folders": [], "songs": []},
+  "lx-source-config": {"sources": [], "activeSourceId": null},
+  "window-state": {"bounds": null, "isMaximized": false},
+  "global-shortcuts": {"playPause": ""},
+  "toggle-source": {"version": 1, "entries": []},
+  "webdav": {"serverUrl": "", "username": "", "password": "", "remoteDirectory": ""},
+  "cache-settings": {"enabled": true, "maxSizeMB": 32},
+  "audio-cache-settings": {"enabled": true, "maxSizeMB": 512},
+  "misc": {"value": true},
+  "analytics": {"totalLaunches": 0, "songsPlayed": 0},
+  "webdav-config": {"serverUrl": "", "username": "", "password": "", "remoteDirectory": ""},
+  "sollin-analytics": {"deviceId": "device_fixture", "totalLaunches": 0, "songsPlayed": 0}
+}

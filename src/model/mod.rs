@@ -1,0 +1,10 @@
+pub mod api_stats;
+pub mod backup;
+pub mod catalog;
+pub mod data_sync;
+pub mod local_metadata;
+pub mod lyrics_comments;
+pub mod netease_auth;
+pub mod player;
+pub mod song;
+pub mod user;
