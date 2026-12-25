@@ -84,9 +84,13 @@ jobs:
           if (-not (Test-Path $exe)) {
             throw "Installed executable not found: $exe"
           }
-          $app = Start-Process -FilePath $exe -PassThru
+          $stdoutLog = Join-Path $env:RUNNER_TEMP "lilt-smoke-stdout.log"
+          $stderrLog = Join-Path $env:RUNNER_TEMP "lilt-smoke-stderr.log"
+          $app = Start-Process -FilePath $exe -PassThru -RedirectStandardOutput $stdoutLog -RedirectStandardError $stderrLog
           Start-Sleep -Seconds 15
           if ($app.HasExited) {
+            if (Test-Path $stdoutLog) { Get-Content $stdoutLog }
+            if (Test-Path $stderrLog) { Get-Content $stderrLog }
             throw "Installed Lilt exited during 15-second launch check with code $($app.ExitCode)"
           }
           Stop-Process -Id $app.Id -Force
