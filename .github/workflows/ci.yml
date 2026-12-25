@@ -1,0 +1,98 @@
+name: Lilt CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  checks:
+    name: Format, Clippy, tests, and Web check
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Linux Desktop and WebView dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libayatana-appindicator3-dev libgtk-3-dev libwebkit2gtk-4.1-dev libxdo-dev librsvg2-dev
+
+      - name: Install Rust 1.100.1 and WASM target
+        uses: dtolnay/rust-toolchain@1.100.1
+        with:
+          components: clippy, rustfmt
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Rust build inputs
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: . -> target
+
+      - name: Check formatting
+        run: cargo fmt --check
+
+      - name: Run Clippy
+        run: cargo clippy --locked --all-targets --features desktop -- -D warnings
+
+      - name: Run tests
+        run: cargo test --locked --no-fail-fast
+
+      - name: Check Web/WASM build
+        run: cargo check --locked --no-default-features --features web --target wasm32-unknown-unknown
+
+  coverage:
+    name: Rust coverage report (non-blocking)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install jq
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y jq
+
+      - name: Validate coverage gate fixtures and thresholds
+        run: bash scripts/rust-coverage-gate.sh --self-test
+
+      - name: Run Rust coverage gate (fail-closed)
+        run: bash scripts/rust-coverage-gate.sh --output rust-coverage.json
+
+      - name: Add coverage summary
+        if: always()
+        run: |
+          {
+            echo "## Rust coverage gate"
+            echo ""
+            echo "This job is a non-blocking report. The gate is fail-closed until a source-level statements collector is available; see docs/coverage/RUST-COVERAGE-CONTRACT.md."
+            echo ""
+            if [ -f rust-coverage.json ]; then
+              echo '```json'
+              cat rust-coverage.json
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rust-coverage-report
+          path: rust-coverage.json
+          if-no-files-found: ignore
